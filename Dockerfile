@@ -16,10 +16,11 @@ COPY package.json next.config.mjs jsconfig.json ./
 RUN npm run build
 
 # Stage 3: run
-FROM Gcr.io/distroless/nodejs:18
+FROM node:18-alpine
 WORKDIR /app
 COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./publi
-COPY --from=builder /app/node_modules ./node_modulesc
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./
 CMD ["npm", "run", "start"]
+
